@@ -2,13 +2,13 @@
 
 A production-ready Retrieval-Augmented Generation (RAG) system for maritime operations intelligence, built on real-world experience with AIS data pipelines and vessel traffic management systems.
 
-The system indexes domain knowledge — AIS operational guides, port regulations, incident logs, and environmental standards — and answers natural language queries with source attribution and relevance scores.
+The system indexes domain knowledge, AIS operational guides, port regulations, incident logs, and environmental standards — and answers natural language queries with source attribution and relevance scores.
 
 ---
 
 ## Why This Project
 
-During my research internship at Fintraffic, I worked extensively with AIS data streams and ship ETA prediction pipelines. I noticed that domain knowledge for maritime systems — port regulations, VTS procedures, ice class requirements, HELCOM environmental rules — is fragmented across dozens of documents and not easily queryable.
+Working with AIS data during my Fintraffic internship (2024–2025) made me familiar with how fragmented maritime domain knowledge tends to be, port regulations, VTS procedures, ice class requirements scattered across separate documents with no unified way to query them.
 
 This project applies modern RAG architecture to solve that problem: making maritime operational knowledge instantly accessible through natural language, while citing the source for every claim.
 
@@ -44,14 +44,14 @@ This project applies modern RAG architecture to solve that problem: making marit
 ```
 
 **Tech stack:**
-- **FastAPI** — async REST API with auto-generated OpenAPI docs
-- **ChromaDB** — persistent vector store with cosine similarity (HNSW index)
-- **OpenAI** — `text-embedding-3-small` for embeddings, `gpt-4o-mini` for generation
-- **LangChain** — prompt management and chain abstractions
-- **Docker** — multi-stage build, non-root user, health checks
-- **Pydantic v2** — strict request/response validation
-- **Tenacity** — retry logic with exponential backoff on LLM calls
-- **Loguru** — structured logging with rotation
+- **FastAPI** : async REST API with auto-generated OpenAPI docs
+- **ChromaDB** : persistent vector store with cosine similarity (HNSW index)
+- **OpenAI** : `text-embedding-3-small` for embeddings, `gpt-4o-mini` for generation
+- **LangChain** : prompt management and chain abstractions
+- **Docker** : multi-stage build, non-root user, health checks
+- **Pydantic v2** : strict request/response validation
+- **Tenacity** : retry logic with exponential backoff on LLM calls
+- **Loguru** ; structured logging with rotation
 
 ---
 
@@ -78,7 +78,7 @@ cp .env.example .env
 docker compose up --build
 ```
 
-The service starts at `http://localhost:8000`. On first run, the vector store is empty — proceed to step 3.
+The service starts at `http://localhost:8000`. On first run, the vector store is empty, proceed to step 3.
 
 ### 2b. Run locally (without Docker)
 
@@ -200,7 +200,7 @@ All settings are driven by environment variables (see `.env.example`):
 | `CHROMA_PERSIST_DIR` | `./chroma_db` | Vector store persistence path |
 | `TEMPERATURE` | `0.2` | LLM temperature (low = more factual) |
 
-To swap from OpenAI to Azure OpenAI, update `OPENAI_API_KEY` and add `AZURE_OPENAI_ENDPOINT` — the rest of the stack is model-agnostic.
+To swap from OpenAI to Azure OpenAI, update `OPENAI_API_KEY` and add `AZURE_OPENAI_ENDPOINT`, the rest of the stack is model-agnostic.
 
 ---
 
@@ -213,9 +213,9 @@ python scripts/ingest.py --source-dir /path/to/your/docs --reset
 ```
 
 The loader handles:
-- **Markdown (`.md`)** — full document loaded as one unit, then chunked
-- **Plain text (`.txt`)** — same as markdown
-- **CSV (`.csv`)** — each row converted to human-readable key-value text, suitable for AIS event logs or port call records
+- **Markdown (`.md`)** : full document loaded as one unit, then chunked
+- **Plain text (`.txt`)** : same as markdown
+- **CSV (`.csv`)** : each row converted to human-readable key-value text, suitable for AIS event logs or port call records
 
 ---
 
@@ -284,7 +284,7 @@ maritime-rag/
 
 ## Related Work
 
-This project builds on my research experience at Fintraffic (2024–2025), where I developed the core AIS data pipeline components described in this knowledge base — voyage segmentation, port detection, and route smoothing. The domain documents included here represent real operational knowledge I worked with during that internship.
+Inspired by my Fintraffic internship (2024–2025), where I worked on AIS pipelines and ETA prediction. The sample documents are written for demonstration and based on publicly available maritime standards, no proprietary Fintraffic data is included.
 
 ---
 
